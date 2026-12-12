@@ -132,7 +132,14 @@ def diff(
     repo: str = typer.Option(..., "--repo", help="Repository as owner/name."),
     pr: int = typer.Option(..., "--pr", help="Pull request number."),
 ) -> None:
-    """Print the unified diff of a GitHub pull request. (JSON output comes in a later step.)"""
+    """Print the unified diff of a GitHub pull request.
+
+    Output is the raw diff for now, so the fetch step can be checked on its own.
+    The structured JSON output replaces it in a later change (#42). Errors go to
+    stderr with exit code 1, and nothing is written to stdout on failure.
+    """
+    # Keep this command a thin wrapper: validation and fetching live in
+    # diff_source, so the CLI only maps errors to an exit code.
     try:
         text = fetch_pr_diff(repo, pr)
     except DiffError as exc:
