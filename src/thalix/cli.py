@@ -12,6 +12,8 @@ from typing import Any
 import httpx
 import typer
 
+from thalix.diff_source import DiffError, fetch_pr_diff
+
 app = typer.Typer(help="thalix: AI code review CLI.", no_args_is_help=True)
 
 OK = "ok"
@@ -123,6 +125,27 @@ def doctor() -> None:
         typer.echo(f"{r.name}: {r.status}{suffix}")
     if any(r.failed for r in results):
         raise typer.Exit(code=1)
+
+
+@app.command()
+def diff(
+    repo: str = typer.Option(..., "--repo", help="Repository as owner/name."),
+    pr: int = typer.Option(..., "--pr", help="Pull request number."),
+) -> None:
+    """Print the unified diff of a GitHub pull request.
+
+    Output is the raw diff for now, so the fetch step can be checked on its own.
+    The structured JSON output replaces it in a later change (#42). Errors go to
+    stderr with exit code 1, and nothing is written to stdout on failure.
+    """
+    # Keep this command a thin wrapper: validation and fetching live in
+    # diff_source, so the CLI only maps errors to an exit code.
+    try:
+        text = fetch_pr_diff(repo, pr)
+    except DiffError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(text, nl=False)
 
 
 if __name__ == "__main__":
