@@ -1,0 +1,44 @@
+diff --git a/src/app.py b/src/app.py
+index 1111111..2222222 100644
+--- a/src/app.py
++++ b/src/app.py
+@@ -1,4 +1,4 @@
+ def greet(name: str) -> str:
+-    return f"Hi, {name}"
++    return f"Hello, {name}!"
+ 
+ def main() -> None:
+@@ -10,2 +10,3 @@ def main() -> None:
+     print(greet("world"))
++    print("done")
+ 
+diff --git a/docs/new_note.md b/docs/new_note.md
+new file mode 100644
+index 0000000..3333333
+--- /dev/null
++++ b/docs/new_note.md
+@@ -0,0 +1,2 @@
++# Release Note
++Initial draft.
+diff --git a/old_name.py b/new_name.py
+similarity index 80%
+rename from old_name.py
+rename to new_name.py
+index 4444444..5555555 100644
+--- a/old_name.py
++++ b/new_name.py
+@@ -1,2 +1,2 @@
+-VALUE = 1
++VALUE = 2
+ NAME = "x"
+diff --git a/uv.lock b/uv.lock
+index 6666666..7777777 100644
+--- a/uv.lock
++++ b/uv.lock
+@@ -1,2 +1,2 @@
+ version = 1
+-revision = 1
++revision = 2
+diff --git a/assets/logo.png b/assets/logo.png
+index 8888888..9999999 100644
+Binary files a/assets/logo.png and b/assets/logo.png differ

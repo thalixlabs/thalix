@@ -1,0 +1,158 @@
+{
+  "schema_version": "1",
+  "target": {
+    "repo": "owner/name",
+    "pr": 7,
+    "base": null,
+    "head": null
+  },
+  "summary": {
+    "files": 3,
+    "additions": 5,
+    "deletions": 2,
+    "excluded_files": 2
+  },
+  "files": [
+    {
+      "path": "src/app.py",
+      "old_path": null,
+      "status": "modified",
+      "hunks": [
+        {
+          "old_start": 1,
+          "old_count": 4,
+          "new_start": 1,
+          "new_count": 4,
+          "lines": [
+            {
+              "type": "context",
+              "old_line": 1,
+              "new_line": 1,
+              "text": "def greet(name: str) -> str:"
+            },
+            {
+              "type": "delete",
+              "old_line": 2,
+              "new_line": null,
+              "text": "    return f\"Hi, {name}\""
+            },
+            {
+              "type": "add",
+              "old_line": null,
+              "new_line": 2,
+              "text": "    return f\"Hello, {name}!\""
+            },
+            {
+              "type": "context",
+              "old_line": 3,
+              "new_line": 3,
+              "text": ""
+            },
+            {
+              "type": "context",
+              "old_line": 4,
+              "new_line": 4,
+              "text": "def main() -> None:"
+            }
+          ]
+        },
+        {
+          "old_start": 10,
+          "old_count": 2,
+          "new_start": 10,
+          "new_count": 3,
+          "lines": [
+            {
+              "type": "context",
+              "old_line": 10,
+              "new_line": 10,
+              "text": "    print(greet(\"world\"))"
+            },
+            {
+              "type": "add",
+              "old_line": null,
+              "new_line": 11,
+              "text": "    print(\"done\")"
+            },
+            {
+              "type": "context",
+              "old_line": 11,
+              "new_line": 12,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/new_note.md",
+      "old_path": null,
+      "status": "added",
+      "hunks": [
+        {
+          "old_start": 0,
+          "old_count": 0,
+          "new_start": 1,
+          "new_count": 2,
+          "lines": [
+            {
+              "type": "add",
+              "old_line": null,
+              "new_line": 1,
+              "text": "# Release Note"
+            },
+            {
+              "type": "add",
+              "old_line": null,
+              "new_line": 2,
+              "text": "Initial draft."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "new_name.py",
+      "old_path": "old_name.py",
+      "status": "renamed",
+      "hunks": [
+        {
+          "old_start": 1,
+          "old_count": 2,
+          "new_start": 1,
+          "new_count": 2,
+          "lines": [
+            {
+              "type": "delete",
+              "old_line": 1,
+              "new_line": null,
+              "text": "VALUE = 1"
+            },
+            {
+              "type": "add",
+              "old_line": null,
+              "new_line": 1,
+              "text": "VALUE = 2"
+            },
+            {
+              "type": "context",
+              "old_line": 2,
+              "new_line": 2,
+              "text": "NAME = \"x\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "path": "uv.lock",
+      "reason": "lockfile"
+    },
+    {
+      "path": "assets/logo.png",
+      "reason": "binary"
+    }
+  ]
+}
