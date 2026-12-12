@@ -76,7 +76,9 @@ def test_slm_unreachable_fails() -> None:
 
 
 def test_slm_http_error_fails() -> None:
-    r = cli.check_slm({"THALIX_SLM_URL": "http://h"}, get=lambda *a, **k: SimpleNamespace(status_code=500))
+    r = cli.check_slm(
+        {"THALIX_SLM_URL": "http://h"}, get=lambda *a, **k: SimpleNamespace(status_code=500)
+    )
     assert r.failed
 
 
