@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -12,6 +13,7 @@ from typing import Any
 import httpx
 import typer
 
+from thalix.changeset.diff import build_changeset
 from thalix.changeset.gh import DiffError, fetch_pr_diff
 
 app = typer.Typer(help="thalix: AI code review CLI.", no_args_is_help=True)
@@ -132,20 +134,23 @@ def diff(
     repo: str = typer.Option(..., "--repo", help="Repository as owner/name."),
     pr: int = typer.Option(..., "--pr", help="Pull request number."),
 ) -> None:
-    """Print the unified diff of a GitHub pull request.
+    """Print the changeset of a GitHub pull request as JSON.
 
-    Output is the raw diff for now, so the fetch step can be checked on its own.
-    The structured JSON output replaces it in a later change (#42). Errors go to
-    stderr with exit code 1, and nothing is written to stdout on failure.
+    Output is written to stdout as JSON. Errors go to stderr with exit code 1,
+    and nothing is written to stdout on failure.
     """
-    # Keep this command a thin wrapper: validation and fetching live in
-    # changeset.gh, so the CLI only maps errors to an exit code.
+    # Keep this command a thin wrapper: validation, fetching, and parsing live
+    # in changeset, so the CLI only maps errors to an exit code.
     try:
         text = fetch_pr_diff(repo, pr)
+        result = build_changeset(text, repo=repo, pr=pr)
     except DiffError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=1) from exc
-    typer.echo(text, nl=False)
+    except ValueError as exc:
+        typer.echo(f"invalid diff: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(json.dumps(result, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":
