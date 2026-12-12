@@ -48,7 +48,7 @@ To verify persistence, run "Rebuild Container" and confirm `gh auth status`, `cl
 
 ### Other machines and Codespaces
 
-- Sign in once on each new PC or Codespace. Codespaces is intended to work but is not yet verified.
+- Sign in once on each new PC or Codespace. Codespaces has been verified manually (the container starts and `thalix doctor` runs). Dotfiles come from your own GitHub account setting, so they are applied only if you enabled them.
 - Never copy credential files between machines, into the repo, or to other tools. The `agy` terms forbid reusing credentials.
 
 ### Volume deletion
