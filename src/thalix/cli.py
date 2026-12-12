@@ -12,7 +12,7 @@ from typing import Any
 import httpx
 import typer
 
-from thalix.diff_source import DiffError, fetch_pr_diff
+from thalix.changeset.gh import DiffError, fetch_pr_diff
 
 app = typer.Typer(help="thalix: AI code review CLI.", no_args_is_help=True)
 
@@ -139,7 +139,7 @@ def diff(
     stderr with exit code 1, and nothing is written to stdout on failure.
     """
     # Keep this command a thin wrapper: validation and fetching live in
-    # diff_source, so the CLI only maps errors to an exit code.
+    # changeset.gh, so the CLI only maps errors to an exit code.
     try:
         text = fetch_pr_diff(repo, pr)
     except DiffError as exc:

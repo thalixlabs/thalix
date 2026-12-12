@@ -1,7 +1,7 @@
 from typer.testing import CliRunner
 
 from thalix import cli
-from thalix.diff_source import DiffError
+from thalix.changeset.gh import DiffError
 
 
 def test_diff_prints_fetched_text(monkeypatch) -> None:
