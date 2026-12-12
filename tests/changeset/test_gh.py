@@ -1,4 +1,4 @@
-"""Tests for thalix.diff_source."""
+"""Tests for thalix.changeset.gh."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from thalix.diff_source import DiffError, fetch_pr_diff
+from thalix.changeset.gh import DiffError, fetch_pr_diff
 
 
 @dataclass

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from thalix.exclusions import (
+from thalix.changeset.exclusion import (
     default_config,
     exclusion_reason,
     is_binary_diff,
