@@ -1,0 +1,26 @@
+[
+  {
+    "title": "M0 foundation",
+    "description": "dev environment, CLI skeleton, CI, workflow docs"
+  },
+  {
+    "title": "M1 minimal review",
+    "description": "scripts + review role, first end-to-end review"
+  },
+  {
+    "title": "M2 SLM triage + repo map",
+    "description": "OpenAI-compatible SLM, per-function triage, repo map cache"
+  },
+  {
+    "title": "M3 overview role + effort + HTML",
+    "description": "overview role L2, --effort levels, single-file HTML report"
+  },
+  {
+    "title": "M4 evaluation + knowledge-base container",
+    "description": "SZZ recall, precision ratings, token counts, KB container"
+  },
+  {
+    "title": "Post-MVP",
+    "description": "GitHub Action, Playwright E2E, OSS mining, other deferred items"
+  }
+]

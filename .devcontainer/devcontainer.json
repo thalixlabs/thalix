@@ -1,0 +1,23 @@
+{
+  "name": "thalix",
+  "build": { "dockerfile": "Dockerfile" },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "mounts": [
+    "source=thalix-persist,target=/home/vscode/.persist,type=volume"
+  ],
+  "containerEnv": {
+    "GH_CONFIG_DIR": "/home/vscode/.persist/gh",
+    "UV_LINK_MODE": "copy"
+  },
+  "remoteUser": "vscode",
+  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.persist && uv sync",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "charliermarsh.ruff"]
+    }
+  }
+}
